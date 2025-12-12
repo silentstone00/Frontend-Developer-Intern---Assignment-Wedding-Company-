@@ -8,16 +8,13 @@ interface RollingCounterProps {
 
 const RollingCounter: React.FC<RollingCounterProps> = ({ targetScore }) => {
   const [currentScore, setCurrentScore] = useState(0)
-  const [isComplete, setIsComplete] = useState(false)
 
   useEffect(() => {
     if (targetScore === 0) {
       setCurrentScore(0)
-      setIsComplete(true)
       return
     }
 
-    setIsComplete(false)
     let score = 0
     
     const interval = setInterval(() => {
@@ -26,7 +23,6 @@ const RollingCounter: React.FC<RollingCounterProps> = ({ targetScore }) => {
         setCurrentScore(score)
       } else {
         clearInterval(interval)
-        setIsComplete(true)
       }
     }, 50) // Speed of counting (50ms per increment)
 
@@ -99,8 +95,6 @@ function App() {
   const [isTransitioning, setIsTransitioning] = useState(false)
 
   const prevIndexRef = useRef(currentIndex)
-  const direction =
-    currentIndex > prevIndexRef.current ? 'forward' : currentIndex < prevIndexRef.current ? 'backward' : 'forward'
 
   useEffect(() => {
     prevIndexRef.current = currentIndex
