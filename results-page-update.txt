@@ -1,0 +1,75 @@
+// Results Page JSX Structure (replace your existing results page with this):
+
+if (showResults) {
+  return (
+    <div style={{ 
+      width: '1920px', 
+      height: '1080px', 
+      backgroundColor: '#F4FDFF',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center'
+    }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        {/* Keep Learning Badge - NO SHADOW */}
+        <div style={{ 
+          width: '198px',
+          height: '45px',
+          borderRadius: '8px',
+          backgroundColor: '#FFFFFF',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontFamily: 'Manrope, sans-serif',
+          fontSize: '20px',
+          color: '#15313D',
+          margin: '0 auto',
+          // NO box-shadow property here
+        }}>
+          Keep Learning!
+        </div>
+        
+        {/* Score Section */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="final-score-text">
+            <h2>Your Final score is</h2>
+          </div>
+          <div className="score-container">
+            <RollingCounter score={score} maxDigits={3} />
+            <span className="score-percent">%</span>
+          </div>
+        </div>
+        
+        {/* Start Again Button */}
+        <button
+          onClick={restart}
+          style={{ 
+            width: '200px',
+            height: '50px',
+            margin: '0 auto', 
+            display: 'block', 
+            borderRadius: '10px', 
+            background: 'linear-gradient(to right, #C6E9F7 0%, #E5F8FF 100%)', // Same as submit button
+            fontSize: '22px', 
+            fontWeight: '600', // Semi-bold
+            fontFamily: 'Inter, sans-serif',
+            color: '#15313D', 
+            border: 'none',
+            cursor: 'pointer'
+          }}
+        >
+          Start Again
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// Key Changes Made:
+// 1. Removed page-shell, screen-frame, and inner-panel divs
+// 2. Set background color to #F4FDFF directly on the main container
+// 3. Keep Learning frame: W:198px H:45px, radius:8px, color:#FFFFFF, NO SHADOW
+// 4. Keep Learning text: Manrope, 20px, color:#15313D
+// 5. Start Again button: W:200px H:50px, radius:10px, same gradient as submit
+// 6. Start Again text: Inter, 22px, semi-bold (600), color:#15313D
