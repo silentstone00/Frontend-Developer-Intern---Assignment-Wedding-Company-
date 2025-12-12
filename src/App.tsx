@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from "framer-motion"
-import SmartAnimateTransition from './SmartAnimateTransition'
 
 interface RollingCounterProps {
   targetScore: number
@@ -92,7 +91,6 @@ function App() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [showResults, setShowResults] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
 
   const prevIndexRef = useRef(currentIndex)
 
@@ -135,17 +133,13 @@ function App() {
   }
 
   const restart = () => {
-    // Trigger Smart Animate transition
-    setIsTransitioning(true)
-  }
-
-  const handleTransitionComplete = () => {
-    // Reset state after animation completes
+    // Simple restart without complex animation
     setAnswers({})
     setCurrentIndex(0)
     setShowResults(false)
-    setIsTransitioning(false)
   }
+
+
 
   const renderProgress = () => (
     <div className="flex items-center">
@@ -370,15 +364,12 @@ function App() {
       </div>
     )
   }
-  // Wrap entire app with Smart Animate transition
-  return (
-    <SmartAnimateTransition 
-      isAnimating={isTransitioning} 
-      onAnimationComplete={handleTransitionComplete}
-    >
-      {showResults ? renderResultsPage() : renderQuizPage()}
-    </SmartAnimateTransition>
-  )
+  // Simple conditional rendering without complex transitions
+  if (showResults) {
+    return renderResultsPage()
+  }
+  
+  return renderQuizPage()
 }
 
 export default App
